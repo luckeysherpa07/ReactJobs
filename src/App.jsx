@@ -1,20 +1,23 @@
 import React from 'react'
+import { Route, createBrowserRouter, createRoutesFromElements, RouterProvider} from 'react-router-dom'
+import { MainLayout } from './layouts/MainLayout'
+import Homepage from './pages/Homepage'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import HomeCards from './components/HomeCards'
-import JobsListings from './components/JobsListings'
-import ViewAllJobs from './components/ViewAllJobs'
+import JobsPage from './pages/JobsPage'
+import NotFound from './pages/NotFound'
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path='/' element={<MainLayout />}>
+      <Route index element={<Homepage />} />
+      <Route path='/jobs' element={<JobsPage />} />
+      <Route path='*' element={<NotFound />} />
+    </Route>
+  )
+)
 
 const App = () => {
-  return (
-    <>
-      <Navbar />
-      <Hero />
-      <HomeCards />
-      <JobsListings />
-      <ViewAllJobs />
-    </>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App
