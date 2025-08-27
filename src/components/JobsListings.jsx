@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import JobListing  from './JobListing';
-import Spinner from './spinner';
+import Spinner from './Spinner';
 
 const JobsListings = ({isHome = false}) => {
   const [jobs, setJobs] = useState([]);
